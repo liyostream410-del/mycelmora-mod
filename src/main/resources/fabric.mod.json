@@ -1,40 +1,35 @@
+
 {
-	"schemaVersion": 1,
-	"id": "mycelmora",
-	"version": "${version}",
-	"name": "MYCELMORA",
-	"description": "Blood mushroom mod. Day 10, it falls from the sky.",
-	"authors": [
-		"Me!"
-	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
-	},
-	"license": "CC0-1.0",
-	"icon": "assets/mycelmora/icon.png",
-	"environment": "*",
-	"entrypoints": {
-		"main": [
-			"com.mycelmora.MYCELMORA"
-		],
-		"client": [
-			"com.mycelmora.client.MYCELMORAClient"
-		]
-	},
-	"mixins": [
-		"mycelmora.mixins.json",
-		{
-			"config": "mycelmora.client.mixins.json",
-			"environment": "client"
-		}
-	],
-	"depends": {
-		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.3",
-		"java": ">=25",
-		"fabric-api": "*"
-	}
-}bric-api": "*"
-	}
+  "schemaVersion": 1,
+  "id": "mycelmora",
+  "version": "${version}",
+  "name": "MYCELMORA",
+  "description": "A science-fiction fungal horror mod featuring a parasitic organism from space, spreading through a living mycelium network.",
+  "authors": [
+    "Liyo"
+  ],
+  "contact": {
+    "homepage": "https://github.com/liyostream410-del/mycelmora-mod",
+    "sources": "https://github.com/liyostream410-del/mycelmora-mod"
+  },
+  "license": "CC0-1.0",
+  "icon": "assets/mycelmora/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.mycelmora.MYCELMORA"
+    ],
+    "client": [
+      "com.mycelmora.client.MYCELMORAClient"
+    ]
+  },
+  "mixins": [
+    "mycelmora.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
 }
