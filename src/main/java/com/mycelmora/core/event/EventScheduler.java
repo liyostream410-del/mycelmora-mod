@@ -1,4 +1,3 @@
-
 package com.mycelmora.core.event;
 
 import java.util.concurrent.ThreadLocalRandom;
@@ -15,7 +14,18 @@ public final class EventScheduler {
     private static final int MIN_DELAY_DAYS = 7;
     private static final int MAX_DELAY_DAYS = 10;
 
+    private static final int DAY_RANGE =
+            MAX_DELAY_DAYS - MIN_DELAY_DAYS + 1;
+
     private EventScheduler() {
+    }
+
+    static int dayFromRandomOffset(int offset) {
+        if (offset < 0 || offset >= DAY_RANGE) {
+            throw new IllegalArgumentException("Invalid random offset");
+        }
+
+        return MIN_DELAY_DAYS + offset;
     }
 
     public static void tick(ServerLevel level) {
@@ -29,8 +39,10 @@ public final class EventScheduler {
 
         if (data.getTargetGameTime() < 0) {
 
-            int delayDays = ThreadLocalRandom.current()
-                    .nextInt(MIN_DELAY_DAYS, MAX_DELAY_DAYS + 1);
+            int randomOffset =
+                    ThreadLocalRandom.current().nextInt(DAY_RANGE);
+
+            int delayDays = dayFromRandomOffset(randomOffset);
 
             long targetTime = level.getGameTime()
                     + (delayDays * TICKS_PER_DAY);
